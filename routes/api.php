@@ -18,8 +18,9 @@ use App\Http\Controllers\ArtikelController;
 Route::get('/artikel', [ArtikelController::class, 'index']);
 Route::post('/artikel', [ArtikelController::class, 'store']);
 
-Route::post('/reset-password-pembeli', [AuthPembeliController::class, 'resetPassword']);
+use App\Http\Controllers\LupaPasswordController;
 
+Route::post('/forgot-password', [LupaPasswordController::class, 'sendResetLink']);
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
